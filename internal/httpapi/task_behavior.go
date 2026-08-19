@@ -8,11 +8,9 @@ import (
 
 func GenerateMonthlyReports(pool *charging.RowPool, months int) error {
 	for i := 0; i < months; i++ {
-		rows, err := pool.Query()
-		if err != nil {
+		if err := charging.WithReportRows(pool, func(*charging.ReportRows) error { return nil }); err != nil {
 			return err
 		}
-		defer rows.Close()
 	}
 	return nil
 }

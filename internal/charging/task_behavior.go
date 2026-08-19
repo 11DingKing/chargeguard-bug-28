@@ -28,3 +28,11 @@ func (r *ReportRows) Close() {
 	}
 }
 func (p *RowPool) Open() int { return p.open }
+func WithReportRows(p *RowPool, fn func(*ReportRows) error) error {
+	rows, err := p.Query()
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	return fn(rows)
+}
